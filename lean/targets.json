@@ -24,6 +24,30 @@
           "value": "解决此题可判定连通图的支配多项式是否允许五个根上具有循环伽罗瓦群的五次因子，补足作者所比较的五次传递群中的一个未决情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The full vertex set gives the unique term of maximal degree with coefficient one. A graph with fewer than five vertices cannot supply a quintic divisor. The rational linear power of the variable omitted in the paper's group computations does not affect divisibility by an irreducible quintic.",
+        "correspondence": {
+          "conclusion": "The splitting-field automorphism group of the selected factor is cyclic of order five. Over the rationals the irreducible quintic is separable, and the faithful action is transitive on its five roots.",
+          "correspondence": "Finite graphs can be relabelled by the initial finite type of the matching size. The powerset sum implements the domination polynomial over the rationals. The Lean divisor and its splitting-field group carry the same existence conditions as the manuscript.",
+          "definitions": "Section 4 defines domination by adjacency from every unselected vertex to a selected one. It groups dominating sets by their cardinalities to define the polynomial. Section 2 defines the Galois group using the rational splitting field.",
+          "hypotheses": "The graph is finite, simple, and connected. The polynomial witness is monic, rational, irreducible, of degree five, and divides the domination polynomial over the rationals. Rescaling an eligible nonmonic factor by the inverse of its leading coefficient preserves these conditions apart from adding monicity.",
+          "reviewer": "site-review-R98AIZCvbGhNUXmDWMaDLFC3PIik2520A8VKoaLQGqc",
+          "scope": "The registered proposition addresses the factor case listed by Cosme-Álvarez and Zenteno on page seventeen. The other two quintic groups and the whole-polynomial realizations are separate cases. The source's remark about Oboudi's conjecture introduces no hypothesis in this question.",
+          "source_statement": "Section 6 of arXiv version one lists the cyclic group of order five among the unresolved realizations for irreducible quintic factors. The frozen question states the positive existence proposition in the connected-graph context of the preceding discussion."
+        },
+        "dependencies": "The target uses Mathlib definitions of finite sets, adjacency, connectedness, rational polynomials, irreducibility, splitting fields, and cyclicity. It treats the paper's realization claim as an open existence question and assumes no conjecture.",
+        "domains": "The vertex type is the finite set of indices associated with a natural number. The polynomial ring and all splitting-field automorphisms are taken over the rational numbers as in the source.",
+        "evidence": {
+          "audit_sha256": "ab2c259e34806f7dc502a522f91bc8c0817d12c054bf8a6351396855f9b9c8aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7cb5c4dc716c978858bad995c6fa09c8e7568d293c07aff2756426fe36c62d63"
+        },
+        "nonvacuity": "The question requires a simultaneous graph and factor witness. The paper describes connected graphs with a quintic factor for the symmetric and dihedral groups, so the graph and quintic-factor conditions have examples before imposing the desired cyclic group.",
+        "preparer": "site-publication-4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
+        "reviewer": "site-review-R98AIZCvbGhNUXmDWMaDLFC3PIik2520A8VKoaLQGqc",
+        "source_sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0",
+        "target_digest": "4fb420d4d1cb485c6abafe89011ab2f9d8836565823dd534891e469f92311edb"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
         "sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fb420d4d1cb485c6abafe89011ab2f9d8836565823dd534891e469f92311edb"
     }
   }

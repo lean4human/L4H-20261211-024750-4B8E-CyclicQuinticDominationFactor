@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ and a monic irreducible polynomial",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n    let dominationPolynomial : Polynomial ℚ :=\n      (Finset.univ : Finset (Fin n)).powerset.sum fun S =>\n        let dominates : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n        letI : Decidable dominates := Classical.propDecidable dominates\n        if dominates then Polynomial.monomial S.card (1 : ℚ) else 0\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(G)$ dominates $G$ if every vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-subset",
+      "lean_fragment": "∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domination polynomial is $D(G,x)=\\sum_{S\\text{ dominates }G}x^{|S|}$.",
+      "id": "domination-polynomial",
+      "lean_fragment": "(Finset.univ : Finset (Fin n)).powerset.sum fun S =>\n        let dominates : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n        letI : Decidable dominates := Classical.propDecidable dominates\n        if dominates then Polynomial.monomial S.card (1 : ℚ) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a monic irreducible polynomial $f\\in\\mathbb{Q}[x]$ of degree five such that $f$ divides $D(G,x)$ in $\\mathbb{Q}[x]$",
+      "id": "rational-irreducible-quintic-divisor",
+      "lean_fragment": "p.Monic ∧ p.natDegree = 5 ∧ Irreducible p ∧\n      p ∣ dominationPolynomial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the Galois group of the splitting field of $f$ over $\\mathbb{Q}$ is isomorphic to $C_5$? Here $C_5$ is the cyclic group of order five, acting transitively on the five roots of $f$.",
+      "id": "cyclic-splitting-field-group",
+      "lean_fragment": "Nat.card p.Gal = 5 ∧ IsCyclic p.Gal",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies a connected graph and a monic irreducible rational quintic divisor of its domination polynomial. It defines that polynomial by counting dominating subsets and requires the divisor's splitting-field group to be cyclic of order five.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno list the cyclic quintic factor case as unresolved in Section 6 of version one of their paper. The preceding discussion gives the connected-graph context and credits Gilmore for chromatic realizations.",
+      "motivation": "The paper groups irreducible factors of domination polynomials by degree and by the Galois action on their roots. A cyclic quintic factor would realize one of the three missing transitive groups in degree five.",
+      "statement": "Does there exist a finite connected simple graph $G$ and a monic irreducible polynomial $f\\in\\mathbb{Q}[x]$ of degree five such that $f$ divides $D(G,x)$ in $\\mathbb{Q}[x]$ and the Galois group of the splitting field of $f$ over $\\mathbb{Q}$ is isomorphic to $C_5$? Here $C_5$ is the cyclic group of order five, acting transitively on the five roots of $f$.",
+      "title": "Can a domination polynomial have a cyclic quintic factor?"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求存在有限连通简单图及其支配多项式的一个首一不可约有理五次因子。支配多项式按支配集大小计数，因子分裂域的伽罗瓦群须为五阶循环群。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在预印本第一版第六节列出循环五次因子的未决情形。相邻段落给出连通图的语境，并将色多项式的相应实现归于 Gilmore。",
+      "motivation": "论文按不可约因子的次数及其根上的伽罗瓦作用整理支配多项式的实现情形。循环五次因子对应作者列出的三个尚待实现的五次传递群之一。",
+      "statement": "是否存在有限连通简单图 $G$ 和首一不可约五次多项式 $f\\in\\mathbb{Q}[x]$，使得 $f$ 在 $\\mathbb{Q}[x]$ 中整除 $D(G,x)$，且 $f$ 的分裂域在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $C_5$？这里 $C_5$ 是五阶循环群，在 $f$ 的五个根上作传递作用。",
+      "title": "支配多项式能否有循环五次因子？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024750-4B8E-CyclicQuinticDominationFactor",
+  "review_scope": {
+    "boundary_cases": "The full vertex set gives the unique term of maximal degree with coefficient one. A graph with fewer than five vertices cannot supply a quintic divisor. The rational linear power of the variable omitted in the paper's group computations does not affect divisibility by an irreducible quintic.",
+    "correspondence": {
+      "conclusion": "The splitting-field automorphism group of the selected factor is cyclic of order five. Over the rationals the irreducible quintic is separable, and the faithful action is transitive on its five roots.",
+      "correspondence": "Finite graphs can be relabelled by the initial finite type of the matching size. The powerset sum implements the domination polynomial over the rationals. The Lean divisor and its splitting-field group carry the same existence conditions as the manuscript.",
+      "definitions": "Section 4 defines domination by adjacency from every unselected vertex to a selected one. It groups dominating sets by their cardinalities to define the polynomial. Section 2 defines the Galois group using the rational splitting field.",
+      "hypotheses": "The graph is finite, simple, and connected. The polynomial witness is monic, rational, irreducible, of degree five, and divides the domination polynomial over the rationals. Rescaling an eligible nonmonic factor by the inverse of its leading coefficient preserves these conditions apart from adding monicity.",
+      "reviewer": "site-review-R98AIZCvbGhNUXmDWMaDLFC3PIik2520A8VKoaLQGqc",
+      "scope": "The registered proposition addresses the factor case listed by Cosme-Álvarez and Zenteno on page seventeen. The other two quintic groups and the whole-polynomial realizations are separate cases. The source's remark about Oboudi's conjecture introduces no hypothesis in this question.",
+      "source_statement": "Section 6 of arXiv version one lists the cyclic group of order five among the unresolved realizations for irreducible quintic factors. The frozen question states the positive existence proposition in the connected-graph context of the preceding discussion."
+    },
+    "dependencies": "The target uses Mathlib definitions of finite sets, adjacency, connectedness, rational polynomials, irreducibility, splitting fields, and cyclicity. It treats the paper's realization claim as an open existence question and assumes no conjecture.",
+    "domains": "The vertex type is the finite set of indices associated with a natural number. The polynomial ring and all splitting-field automorphisms are taken over the rational numbers as in the source.",
+    "nonvacuity": "The question requires a simultaneous graph and factor witness. The paper describes connected graphs with a quintic factor for the symmetric and dihedral groups, so the graph and quintic-factor conditions have examples before imposing the desired cyclic group.",
+    "preparer": "site-publication-4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
+    "reviewer": "site-review-R98AIZCvbGhNUXmDWMaDLFC3PIik2520A8VKoaLQGqc",
+    "source_sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0",
+    "target_digest": "4fb420d4d1cb485c6abafe89011ab2f9d8836565823dd534891e469f92311edb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, pages 16 and 17, in the discussion of quintic factors immediately after Proposition 6.3.",
+    "path": "README.md",
+    "prior_credit": "Cosme-Álvarez and Zenteno identified this case among the unresolved transitive groups for quintic factors of domination polynomials.",
+    "revision": "4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
+    "sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0"
+  },
+  "source_digest": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0",
+  "sources": {
+    "README.md": {
+      "sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℚ),\n    let dominationPolynomial : Polynomial ℚ :=\n      (Finset.univ : Finset (Fin n)).powerset.sum fun S =>\n        let dominates : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, G.Adj v u\n        letI : Decidable dominates := Classical.propDecidable dominates\n        if dominates then Polynomial.monomial S.card (1 : ℚ) else 0\n    G.Connected ∧ p.Monic ∧ p.natDegree = 5 ∧ Irreducible p ∧\n      p ∣ dominationPolynomial ∧ Nat.card p.Gal = 5 ∧ IsCyclic p.Gal\n",
+    "state": "preparing",
+    "target_digest": "4fb420d4d1cb485c6abafe89011ab2f9d8836565823dd534891e469f92311edb"
+  },
+  "target_id": "proposition"
+}
