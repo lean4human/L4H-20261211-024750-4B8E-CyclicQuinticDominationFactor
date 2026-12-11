@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph order is unrestricted in the existential binder. Orders below five are ruled out by the nonzero polynomial and the degree of the proposed factor.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "One finite connected simple graph and one factor must satisfy all remaining conjuncts simultaneously.",
+      "definitions": "The finite vertex type records the order of the graph, and the simple graph structure encodes symmetric adjacency without loops.",
+      "dependencies": "Relabelling a finite graph preserves adjacency, connectedness, and the sizes and membership of dominating subsets.",
+      "hypotheses": "Connectedness of the chosen graph is imposed by the first conjunct after the domination polynomial definition.",
+      "nonvacuity": "Finite connected simple graphs exist, and the paper exhibits an eight-vertex cycle bearing a quintic factor for a different group.",
+      "quantifiers": "The existential quantifiers choose the vertex count, a graph of that size, and one rational polynomial witness.",
+      "scope_and_credit": "Section 6 introduces the connected-graph setting for irreducible factors in Proposition 6.3 and continues with the quintic cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set dominates because each vertex lies in it. The empty subset cannot dominate a graph with a vertex.",
+      "clause": "dominating-subset",
+      "conclusion": "The predicate returns true precisely for the subsets that the source counts as dominating sets.",
+      "definitions": "The disjunction expresses exactly that each vertex outside the subset has a neighbor in it, as in Section 4 on page nine.",
+      "dependencies": "Classical decidability supplies the conditional test for this proposition without adding a mathematical restriction to the graph.",
+      "hypotheses": "The powerset supplies subsets of the vertex type, and the adjacency relation belongs to the same chosen graph.",
+      "nonvacuity": "Every finite graph has at least the full vertex set as a dominating set, so at least one subset contributes.",
+      "quantifiers": "For each vertex the predicate either records membership in the chosen subset or requires a neighbor belonging to the subset.",
+      "scope_and_credit": "The domination predicate follows the definition used by Cosme-Álvarez and Zenteno in Section 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms below the minimum dominating size vanish. The full vertex set supplies the monic term of degree equal to the graph order.",
+      "clause": "domination-polynomial",
+      "conclusion": "Grouping these terms by exponent gives the paper's coefficient count for dominating sets of each size.",
+      "definitions": "A dominating subset contributes a monomial with exponent equal to its cardinality and rational coefficient one. Every other subset contributes zero.",
+      "dependencies": "The sum uses the finite powerset and polynomial monomials. Counting with rational coefficients gives the same integer counts under the usual inclusion.",
+      "hypotheses": "The preceding predicate supplies the domination test, and the finite vertex type makes the sum finite.",
+      "nonvacuity": "The full vertex set contributes a term, so the polynomial cannot be zero for the graph under consideration.",
+      "quantifiers": "The powerset sum visits every subset of the finite vertex set exactly once, using the same graph throughout.",
+      "scope_and_credit": "The manuscript writes the subset sum form of the cardinality-indexed polynomial defined in Section 4 on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonzero rational factor may be made monic by multiplication by a unit. The irreducible quintic is coprime to the rational linear factor given by the variable.",
+      "clause": "rational-irreducible-quintic-divisor",
+      "conclusion": "The divisibility direction requires the graph polynomial to be a multiple of the witness.",
+      "definitions": "The natural degree is the ordinary polynomial degree here because the witness is monic and has positive degree.",
+      "dependencies": "The clause uses the rational polynomial ring and the computed domination polynomial. Unit rescaling leaves the factor's roots and splitting field unchanged.",
+      "hypotheses": "Irreducibility and divisibility are both tested in the polynomial ring over the rationals.",
+      "nonvacuity": "The paper names the eight-vertex cycle and the graph in Remark 2 as examples with quintic factors for the symmetric and dihedral groups.",
+      "quantifiers": "A single existentially chosen rational polynomial must be monic, irreducible, quintic, and a divisor of the graph polynomial.",
+      "scope_and_credit": "Section 6 explicitly switches to irreducible factors and then lists the remaining transitive groups in degree five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The predicate excludes the trivial group and all other listed quintic group types. A splitting-field group of order five acts regularly on five roots when the action is transitive.",
+      "clause": "cyclic-splitting-field-group",
+      "conclusion": "The factor's automorphism group is cyclic of order five. A generator acts as a five-cycle in the faithful action on the five roots, giving the stated transitive subgroup up to relabelling.",
+      "definitions": "The polynomial Galois group consists of the rational automorphisms of its splitting field. Cardinality five and cyclicity express the indicated isomorphism type.",
+      "dependencies": "Section 2 identifies the splitting-field group with its faithful root action. The characteristic-zero base field supplies separability of the irreducible factor.",
+      "hypotheses": "Irreducibility in characteristic zero gives five distinct roots and ensures the transitivity of the natural action on them.",
+      "nonvacuity": "The two known quintic realizations in the paper satisfy different group conditions. The cyclic condition is the open part of the existential target.",
+      "quantifiers": "The group conditions constrain the same existential polynomial that satisfies the rational irreducible quintic divisor conditions.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno list the cyclic group of order five as a missing factor case on page seventeen. Their separate conditional restriction concerns the group of an entire domination polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7cb5c4dc716c978858bad995c6fa09c8e7568d293c07aff2756426fe36c62d63",
+  "repository": "lean4human/L4H-20261211-024750-4B8E-CyclicQuinticDominationFactor",
+  "reviewer_operation": "site-review-R98AIZCvbGhNUXmDWMaDLFC3PIik2520A8VKoaLQGqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the fixed preprint, Section 6 explicitly lists the cyclic quintic factor among the remaining transitive-group cases, in the connected-graph context of Proposition 6.3. The frozen statement expresses the positive existence direction and carries all of the constraints needed to isolate that case. Section 4 supplies the dominating-set definition and cardinality counts, and Section 2 supplies the rational splitting field and its transitive group action for an irreducible polynomial. The manuscript and Lean target agree on graph order, connectedness and simplicity, rational coefficients, monicity, irreducibility, degree five, the direction of divisibility, and the group of the same factor. Normalizing a rational factor to be monic preserves divisibility and its splitting field. The whole-polynomial question and the other transitive quintic groups have independent scopes.",
+  "source_digest": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0",
+  "target_id": "proposition"
+}
