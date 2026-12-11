@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024750-4B8E-CyclicQuinticDominationFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple graph $G$ and a monic irreducible polynomial $f\\in\\mathbb{Q}[x]$ of degree five such that $f$ divides $D(G,x)$ in $\\mathbb{Q}[x]$ and the Galois group of the splitting field of $f$ over $\\mathbb{Q}$ is isomorphic to $C_5$? Here $C_5$ is the cyclic group of order five, acting transitively on the five roots of $f$.",
+          "title": "Can a domination polynomial have a cyclic quintic factor?",
+          "value": "A resolution would decide whether a domination polynomial of a connected graph can have a quintic factor with a cyclic group on its roots, one of the missing cases in the authors’ comparison of transitive groups."
+        },
+        "zh": {
+          "statement": "是否存在有限连通简单图 $G$ 和首一不可约五次多项式 $f\\in\\mathbb{Q}[x]$，使得 $f$ 在 $\\mathbb{Q}[x]$ 中整除 $D(G,x)$，且 $f$ 的分裂域在 $\\mathbb{Q}$ 上的伽罗瓦群同构于 $C_5$？这里 $C_5$ 是五阶循环群，在 $f$ 的五个根上作传递作用。",
+          "title": "支配多项式能否有循环五次因子？",
+          "value": "解决此题可判定连通图的支配多项式是否允许五个根上具有循环伽罗瓦群的五次因子，补足作者所比较的五次传递群中的一个未决情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, pages 16 and 17, in the discussion of quintic factors immediately after Proposition 6.3.",
+        "path": "README.md",
+        "prior_credit": "Cosme-Álvarez and Zenteno identified this case among the unresolved transitive groups for quintic factors of domination polynomials.",
+        "revision": "4ef5aaa40d8e5ffe98daca38f7610ea6cb205d93",
+        "sha256": "0e0de25d7706e45609bc1ca4dac519f19db8e023bab9f35d16704f227dbe7ab0"
+      },
+      "state": "preparing",
+      "target_digest": "4fb420d4d1cb485c6abafe89011ab2f9d8836565823dd534891e469f92311edb"
+    }
+  }
 }
